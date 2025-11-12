@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminaFlow · Laboratório de Produtividade Criativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="badge">Projeto original by ChatGPT</p>
+      <h1>LuminaFlow</h1>
+      <p class="lead">Um estúdio digital para transformar energia criativa em resultados reais. Capture ideias, organize estados de foco e acompanhe o impacto em tempo real.</p>
+      <div class="hero__actions">
+        <button id="generateQuote" class="ghost">Nova centelha ✨</button>
+        <button id="clearAll" class="solid">Limpar quadro</button>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="orb orb--one"></div>
+      <div class="orb orb--two"></div>
+      <div class="orb orb--three"></div>
+      <p id="quote" class="quote">“A disciplina é o projeto arquitetônico da liberdade.”</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Nova sessão de criação</h2>
+      <form id="ideaForm" class="form">
+        <label>
+          Nome da ideia
+          <input type="text" id="title" placeholder="Explorar conceito..." required />
+        </label>
+        <label>
+          Nota rápida
+          <textarea id="note" rows="2" placeholder="Qual é o próximo passo?" required></textarea>
+        </label>
+        <label>
+          Prazo simbólico
+          <input type="date" id="due" required />
+        </label>
+        <label>
+          Energia disponível
+          <input type="range" id="energy" min="1" max="5" value="3" />
+          <span class="range-value" id="energyValue">3 · equilibrado</span>
+        </label>
+        <button type="submit" class="solid wide">Adicionar ao fluxo</button>
+      </form>
+    </section>
+
+    <section class="panel board">
+      <header class="board__header">
+        <div>
+          <h2>Fluxo de estados</h2>
+          <p>Ideias passam por 4 pulsações: Inspiração → Fluxo → Lançamento → Concluído.</p>
+        </div>
+        <div class="filter">
+          <label for="energyFilter">Filtrar energia</label>
+          <select id="energyFilter">
+            <option value="">Todas</option>
+            <option value="1">Nível 1</option>
+            <option value="2">Nível 2</option>
+            <option value="3">Nível 3</option>
+            <option value="4">Nível 4</option>
+            <option value="5">Nível 5</option>
+          </select>
+        </div>
+      </header>
+      <div class="board__columns">
+        <div class="column" data-status="inspiracao">
+          <h3>Inspiração</h3>
+          <div class="column__list" id="col-inspiracao"></div>
+        </div>
+        <div class="column" data-status="fluxo">
+          <h3>Fluxo</h3>
+          <div class="column__list" id="col-fluxo"></div>
+        </div>
+        <div class="column" data-status="lancamento">
+          <h3>Lançamento</h3>
+          <div class="column__list" id="col-lancamento"></div>
+        </div>
+        <div class="column" data-status="concluido">
+          <h3>Concluído</h3>
+          <div class="column__list" id="col-concluido"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel insights">
+      <div>
+        <h2>Painel de energia</h2>
+        <p class="metric" id="totalIdeas">0 ideias ativas</p>
+        <p class="metric" id="avgEnergy">Energia média 0</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <h3>Pulsação semanal</h3>
+        <ul></ul>
+      </div>
+      <div class="ritual">
+        <h3>Ritual sonoro</h3>
+        <p>Selecione um clima para lembrar qual foco seguir agora.</p>
+        <div class="chips">
+          <button data-mood="deep">Imersão</button>
+          <button data-mood="play">Experimentação</button>
+          <button data-mood="ship">Entrega</button>
+        </div>
+        <p id="moodMessage" class="mood">Escolha um clima.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Construído com carinho e código puro. Compartilhe suas criações!</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
