@@ -1,0 +1,318 @@
+:root {
+  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #fdfcfe;
+  background-color: #05050b;
+  --gradient: linear-gradient(120deg, #5a5cf6, #b067ff, #f977ce);
+  --surface: rgba(12, 12, 22, 0.8);
+  --muted: rgba(255, 255, 255, 0.64);
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 20px 45px rgba(18, 17, 39, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(90, 92, 246, 0.2), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(249, 119, 206, 0.2), transparent 50%),
+    #030307;
+  color: #fff;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  padding: clamp(2rem, 4vw, 4.5rem);
+  gap: 2rem;
+}
+
+.hero__content {
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  background: rgba(10, 10, 20, 0.6);
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 8vw, 4.8rem);
+  margin: 1rem 0 0.5rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  padding: 0.85rem 1.6rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.solid {
+  background: var(--gradient);
+  color: #0b0618;
+  box-shadow: 0 12px 30px rgba(103, 58, 183, 0.4);
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+button.wide {
+  width: 100%;
+}
+
+.hero__visual {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 320px;
+  background: radial-gradient(circle at top, rgba(249, 119, 206, 0.35), rgba(5, 5, 11, 0.3)),
+    var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.orb {
+  position: absolute;
+  filter: blur(25px);
+  border-radius: 999px;
+  opacity: 0.7;
+  animation: float 10s ease-in-out infinite;
+}
+
+.orb--one {
+  width: 180px;
+  height: 180px;
+  background: rgba(90, 92, 246, 0.7);
+  top: 15%;
+  left: 20%;
+}
+
+.orb--two {
+  width: 120px;
+  height: 120px;
+  background: rgba(249, 119, 206, 0.6);
+  bottom: 10%;
+  right: 25%;
+}
+
+.orb--three {
+  width: 90px;
+  height: 90px;
+  background: rgba(176, 103, 255, 0.6);
+  top: 35%;
+  right: 15%;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.quote {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #f5f5f7;
+}
+
+main {
+  padding: 0 1.5rem 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: rgba(6, 6, 18, 0.85);
+  border-radius: 32px;
+  border: 1px solid var(--border);
+  padding: clamp(1.5rem, 3vw, 3rem);
+  box-shadow: var(--shadow);
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+input,
+textarea,
+select {
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.02);
+  color: #fff;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.range-value {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.board__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.column {
+  background: rgba(10, 10, 24, 0.7);
+  border-radius: 24px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.column h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.card {
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.card strong {
+  font-size: 1.05rem;
+}
+
+.card small {
+  color: var(--muted);
+}
+
+.card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card__actions button {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.metric {
+  font-size: 1.3rem;
+  margin: 0.2rem 0;
+}
+
+.insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.timeline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline li {
+  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  padding-left: 0.8rem;
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+}
+
+.ritual .chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ritual button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+}
+
+.mood {
+  color: #fce3ff;
+  font-weight: 600;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .hero__actions {
+    flex-direction: column;
+  }
+  button {
+    width: 100%;
+    justify-content: center;
+  }
+}
